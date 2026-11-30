@@ -1,0 +1,46 @@
+name: atoms-pixels-drop2-bids
+# drop II watcher (sr_bids2.py). the cron is a heartbeat: if a run dies (drop 1 lost its chain on 18 Nov), the next tick starts a new
+# one and it catches up from the saved block cursor. concurrency keeps exactly one run; extra ticks wait or get dropped.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'run = watch + post, dry = one poll, print only'
+        type: choice
+        options: [run, dry]
+        default: run
+permissions:
+  contents: write
+concurrency:
+  group: atoms-pixels-drop2
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      X_API_KEY: ${{ secrets.X_API_KEY }}
+      X_API_SECRET: ${{ secrets.X_API_SECRET }}
+      X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+      X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      PARENT: ${{ vars.DROP2_PARENT }}
+      RUN_MIN: '340'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: already finished?
+        id: chk
+        run: python -c "import json,os;s=json.load(open('sr_state2.json')) if os.path.exists('sr_state2.json') else {};print('done='+str(bool(s.get('all_done')) and all(a.get('settled') for a in s.get('auctions',{}).values()) and not s.get('queue')).lower())" >> "$GITHUB_OUTPUT"
+      - name: dry poll
+        if: ${{ inputs.mode == 'dry' }}
+        env:
+          DRY: '1'
+        run: python sr_bids2.py --once
+      - name: watch
+        if: ${{ inputs.mode != 'dry' && steps.chk.outputs.done != 'true' }}
+        run: python sr_bids2.py
