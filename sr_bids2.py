@@ -105,7 +105,7 @@ def flush(st):
                 try:
                     body = m['text'].replace('\n' + SIGN, '').encode()
                     urllib.request.urlopen(urllib.request.Request(f'https://ntfy.sh/{NTFY}', data=body, method='POST',
-                        headers={'Title': m['title'].encode('ascii', 'ignore').decode(), 'Click': m['click'], 'Tags': 'sparkles', **V1.UA}), timeout=20)
+                        headers={'Title': m['title'].encode('ascii', 'ignore').decode(), 'Click': m['click'], 'Tags': 'sparkles', 'Priority': 'high', **V1.UA}), timeout=20)   # high = sound + heads-up on the phone
                     m['ntfy'] = True
                 except Exception as e: print('ntfy failed (retry next poll):', str(e)[:120])
         if m['x'] is None:
