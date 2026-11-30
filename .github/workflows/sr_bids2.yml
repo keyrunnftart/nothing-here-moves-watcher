@@ -13,6 +13,7 @@ on:
         default: run
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: atoms-pixels-drop2
   cancel-in-progress: false
@@ -42,5 +43,11 @@ jobs:
           DRY: '1'
         run: python sr_bids2.py --once
       - name: watch
+        id: watch
         if: ${{ inputs.mode != 'dry' && steps.chk.outputs.done != 'true' }}
         run: python sr_bids2.py
+      - name: hand over to the next run (a job may only run ~6 h; the cron is the backup if this ever fails)
+        if: ${{ always() && inputs.mode != 'dry' && steps.chk.outputs.done != 'true' && steps.watch.outputs.finished != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run sr_bids2.yml -f mode=run
