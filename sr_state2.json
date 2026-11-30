@@ -1,7 +1,25 @@
 {
- "last": 26527397,
- "auctions": {},
- "done": [],
+ "last": 26527399,
+ "auctions": {
+  "4": {
+   "tid": 4,
+   "min": 0.169,
+   "start": 0,
+   "len": 86400,
+   "end": null,
+   "n": 0,
+   "amount": 0,
+   "wallet": null,
+   "live": true,
+   "hour": false,
+   "sold": false,
+   "settled": false,
+   "key": "0xb5874b886f9cdb26e6947bd191480c8d6639948cb23bf60d4d15415719f808e0:657"
+  }
+ },
+ "done": [
+  "0xb5874b886f9cdb26e6947bd191480c8d6639948cb23bf60d4d15415719f808e0:657:live"
+ ],
  "queue": [],
  "parent": "2127276689302475212",
  "me": null,
