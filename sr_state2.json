@@ -1,5 +1,5 @@
 {
- "last": 26559089,
+ "last": 26559091,
  "auctions": {
   "4": {
    "tid": 4,
@@ -13,7 +13,7 @@
    "live": true,
    "hour": true,
    "sold": true,
-   "settled": false,
+   "settled": true,
    "key": "0xb5874b886f9cdb26e6947bd191480c8d6639948cb23bf60d4d15415719f808e0:657"
   },
   "5": {
@@ -53,7 +53,8 @@
   "0x3cb23686c8b7880655c1e27fb86eb22ef5a07811859f98ec11d13b814cff51a6:334:live",
   "0x35b85902957c7c1b3ab7f44282575589b9dbfa7674666fe0601ae41fe425c0c2:443",
   "0xb5874b886f9cdb26e6947bd191480c8d6639948cb23bf60d4d15415719f808e0:657:hour",
-  "0xb5874b886f9cdb26e6947bd191480c8d6639948cb23bf60d4d15415719f808e0:657:sold"
+  "0xb5874b886f9cdb26e6947bd191480c8d6639948cb23bf60d4d15415719f808e0:657:sold",
+  "0x3ca340800b412219f00d9fdc9d97ba970cc7c9148f72bd2e0e6d0d6e8b393c88:262"
  ],
  "queue": [],
  "parent": "2127276689302475212",
