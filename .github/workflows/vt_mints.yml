@@ -1,0 +1,52 @@
+name: dreamers-hut-mints
+# Dreamer's Hut mint watcher (vt_mints.py). Stays idle until the repo variable VT_PARENT (KeyRun's launch post id) is set;
+# the chain cursor starts before the 17:00 UTC launch, so mints before that are caught up and posted. cron = heartbeat.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'run = watch + post, dry = one poll, print only'
+        type: choice
+        options: [run, dry]
+        default: run
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: dreamers-hut-mints
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      X_API_KEY: ${{ secrets.X_API_KEY }}
+      X_API_SECRET: ${{ secrets.X_API_SECRET }}
+      X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+      X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+      VT_PARENT: ${{ vars.VT_PARENT }}
+      RUN_MIN: '340'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: ready and not finished?
+        id: chk
+        run: python -c "import json,os;s=json.load(open('vt_state.json')) if os.path.exists('vt_state.json') else {};done=bool(s.get('soldout')) and not s.get('queue');print('done='+str(done or not os.environ.get('VT_PARENT')).lower())" >> "$GITHUB_OUTPUT"
+      - name: dry poll
+        if: ${{ inputs.mode == 'dry' }}
+        env:
+          DRY: '1'
+        run: python vt_mints.py --once
+      - name: watch
+        id: watch
+        if: ${{ inputs.mode != 'dry' && steps.chk.outputs.done != 'true' }}
+        run: python vt_mints.py
+      - name: hand over to the next run (a job may only run ~6 h; the cron is the backup)
+        if: ${{ always() && inputs.mode != 'dry' && steps.chk.outputs.done != 'true' && steps.watch.outputs.finished != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run vt_mints.yml -f mode=run
