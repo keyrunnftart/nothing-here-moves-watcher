@@ -30,6 +30,8 @@ jobs:
       RUN_MIN: '340'
     steps:
       - uses: actions/checkout@v4
+      - name: git identity (pull --rebase in save() needs it)
+        run: git config user.name vt-watcher && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
