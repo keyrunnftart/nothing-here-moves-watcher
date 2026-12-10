@@ -2,7 +2,7 @@
 # no laptop needed during the auction: the editions are built afterwards from the same on-chain bids (walkie_manifoldagent/editions).
 #   - reads Manifold marketplace BidEvent logs of our listing (CE_LISTING) from a saved block cursor (a dead run loses nothing)
 #   - X reply under KeyRun's launch post (CE_PARENT) + ntfy ping: first bid, new bidder (= new edition), raise, late bid,
-#     1 h left, sold, collected (1/1 token leaves KeyRun's wallet)
+#     1 h left, sold, collected (1/1 token leaves the marketplace escrow for the winner)
 #   - one edition per wallet (a wallet's first bid), same rule as the bridge and make_editions.cjs
 #   - idle until CE_LISTING + CE_PARENT + CE_START_BLOCK are set (repo variables)
 # stdlib only. env: X_* keys, NTFY_TOPIC, CE_PARENT, CE_LISTING, CE_START_BLOCK, RUN_MIN, DRY=1
@@ -102,9 +102,11 @@ def poll(st):
             emit(st, key, t_new(w, a, len(st['editions'])), f"Cosmic Emergence: {eth(a)} ETH, edition #{len(st['editions'])}")
         else:
             emit(st, key, t_raise(w, a), f'Cosmic Emergence: raise {eth(a)} ETH')
-    for l in logs(st['last'] + 1, head, address=ONE, topics=[T_XFER, '0x' + ME[2:].rjust(64, '0')]):
-        if int(l['topics'][3], 16) == 1 and not st['collected']:
-            st['collected'] = True; w = '0x' + l['topics'][2][-40:]
+    # collected = token 1 leaves the marketplace escrow for a wallet other than KeyRun (listing = KeyRun -> escrow, cancel = escrow -> KeyRun)
+    for l in logs(st['last'] + 1, head, address=ONE, topics=[T_XFER, '0x' + MARKET[2:].rjust(64, '0')]):
+        w = '0x' + l['topics'][2][-40:]
+        if int(l['topics'][3], 16) == 1 and w.lower() != ME.lower() and not st['collected']:
+            st['collected'] = True
             emit(st, 'collected', t_coll(w), f'Cosmic Emergence collected by {who(w)}')
     st['last'] = head
     now = time.time()
