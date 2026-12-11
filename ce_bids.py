@@ -48,7 +48,7 @@ def load():
 def save(st):
     with open(STATE, 'w') as f: json.dump(st, f, indent=1)
     if os.environ.get('GITHUB_ACTIONS') == 'true' and not DRY:
-        subprocess.run('git add ce_state.json && (git diff --cached --quiet || (git -c user.name=ce-watcher -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm ce-state && git pull -q --rebase && git push -q))', shell=True)
+        subprocess.run('git add ce_state.json && (git diff --cached --quiet || (git -c user.name=ce-watcher -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm ce-state && (git pull -q --rebase || git rebase --abort) && git push -q))', shell=True)
 
 def emit(st, key, text, title, x=True):
     if key in st['done']: return

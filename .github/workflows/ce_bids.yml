@@ -36,6 +36,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: git identity (state commits + pull --rebase need it)
+        run: git config user.name ce-watcher && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
       - name: ready and not finished?
         id: chk
         run: python -c "import json,os;s=json.load(open('ce_state.json')) if os.path.exists('ce_state.json') else {};done=bool(s.get('collected')) and bool(s.get('sold')) and not s.get('queue');print('done='+str(done or not (os.environ.get('CE_PARENT') and os.environ.get('CE_LISTING') and os.environ.get('CE_START_BLOCK'))).lower())" >> "$GITHUB_OUTPUT"

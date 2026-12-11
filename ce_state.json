@@ -1,0 +1,47 @@
+{
+ "last": 26605934,
+ "n": 6,
+ "amount": 0.03,
+ "wallet": "0x5e3099d5524b56fc5943f1ebac7ccee9973ff582",
+ "end": 1797007619,
+ "editions": [
+  {
+   "n": 1,
+   "wallet": "0x5e3099d5524b56fc5943f1ebac7ccee9973ff582",
+   "amount": 0.01,
+   "ts": 1796921219,
+   "key": "0xde927786435419be2bd0ac5d16b7afd65f6cf1172738c60b922151166c87012b:30"
+  },
+  {
+   "n": 2,
+   "wallet": "0x76f1212240b61f5dce4e5b0956c7dbceeef18032",
+   "amount": 0.012,
+   "ts": 1796925827,
+   "key": "0xbb83b2907024e6421d6a8dcff37c99b096dfed10d17e0a22453b4811efdd8334:2329"
+  },
+  {
+   "n": 3,
+   "wallet": "0x8754e1ed406a72f8deca5b4c9654ad2db698ba83",
+   "amount": 0.0144,
+   "ts": 1796937359,
+   "key": "0x99a9c557016a857c1abf731fe0919075d1e8b0f00713ad92f4df70f31d11d7c8:1289"
+  }
+ ],
+ "last_by_wallet": {
+  "0x5e3099d5524b56fc5943f1ebac7ccee9973ff582": 0.03,
+  "0x76f1212240b61f5dce4e5b0956c7dbceeef18032": 0.024,
+  "0x8754e1ed406a72f8deca5b4c9654ad2db698ba83": 0.0144
+ },
+ "hour": false,
+ "sold": false,
+ "collected": false,
+ "done": [
+  "0xde927786435419be2bd0ac5d16b7afd65f6cf1172738c60b922151166c87012b:30",
+  "0xbb83b2907024e6421d6a8dcff37c99b096dfed10d17e0a22453b4811efdd8334:2329",
+  "0x99a9c557016a857c1abf731fe0919075d1e8b0f00713ad92f4df70f31d11d7c8:1289",
+  "0xba4bbe3ae428b2852ad21945fb7d185ebff0ec63261c7b98af9a86872406ff1c:173",
+  "0x8887c3401451fca3f3c4e223fee5bdcde3970de9b1cd7d62573ca81e5f0a1393:122",
+  "0x753813ee043669f5332192e3b6a31b63167cbc96ec46817c0ccde76046b886c9:94"
+ ],
+ "queue": []
+}
