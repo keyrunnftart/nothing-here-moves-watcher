@@ -1,5 +1,5 @@
 {
- "last": 26607960,
+ "last": 26607962,
  "n": 6,
  "amount": 0.03,
  "wallet": "0x5e3099d5524b56fc5943f1ebac7ccee9973ff582",
@@ -32,7 +32,7 @@
   "0x76f1212240b61f5dce4e5b0956c7dbceeef18032": 0.024,
   "0x8754e1ed406a72f8deca5b4c9654ad2db698ba83": 0.0144
  },
- "hour": false,
+ "hour": true,
  "sold": false,
  "collected": false,
  "done": [
@@ -41,7 +41,8 @@
   "0x99a9c557016a857c1abf731fe0919075d1e8b0f00713ad92f4df70f31d11d7c8:1289",
   "0xba4bbe3ae428b2852ad21945fb7d185ebff0ec63261c7b98af9a86872406ff1c:173",
   "0x8887c3401451fca3f3c4e223fee5bdcde3970de9b1cd7d62573ca81e5f0a1393:122",
-  "0x753813ee043669f5332192e3b6a31b63167cbc96ec46817c0ccde76046b886c9:94"
+  "0x753813ee043669f5332192e3b6a31b63167cbc96ec46817c0ccde76046b886c9:94",
+  "hour"
  ],
  "queue": []
 }
